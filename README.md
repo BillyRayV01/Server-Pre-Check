@@ -32,8 +32,3 @@ builds the jar and attaches it to the run as an artifact.
 - Faster matching (hash sets instead of repeated list scans), validated and size-capped client input, and the
   disconnect screen lists at most 12 mods ("... and N more").
 - Missing config keys are added automatically; existing values are never changed.
-
-## Limits
-
-This is an honour-system check. A client that was modified to hide a mod from the report cannot be detected
-by any mod-list check.
