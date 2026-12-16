@@ -5,11 +5,12 @@
   "name": "Server Pre-Check",
   "description": "Lets server administrators control which mods clients may have installed when connecting (blacklist or whitelist mode).",
   "authors": [
-    "calebcsimmons"
+    "BillyRayV"
   ],
   "contact": {
-    "sources": "https://github.com/calebcsimmons/server_precheck",
-    "issues": "https://github.com/calebcsimmons/server_precheck/issues"
+    "homepage": "https://github.com/BillyRayV01/Server-Pre-Check",
+    "sources": "https://github.com/BillyRayV01/Server-Pre-Check",
+    "issues": "https://github.com/BillyRayV01/Server-Pre-Check/issues"
   },
   "license": "MIT",
   "icon": "logo.png",
