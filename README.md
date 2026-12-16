@@ -2,6 +2,8 @@
 
 <img width="240" height="240" alt="pixil-frame-0(1)" src="https://github.com/user-attachments/assets/13cf67ad-a9e7-4ab2-a10f-97fecde94bc9" />
 
+Maintained by [BillyRayV01](https://github.com/BillyRayV01). Originally created by calebcsimmons.
+
 Port of Server Pre-Check to Minecraft 26.3. Required on the server and on every client. The client reports its
 mod ids while logging in; the server compares them with the blacklist / whitelist and disconnects the player
 before they enter the world.
