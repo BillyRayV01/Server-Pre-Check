@@ -23,15 +23,8 @@ import com.hexagram2021.server_precheck.common.utils.SPCLogger;
 
 import net.fabricmc.loader.api.FabricLoader;
 
-/**
- * Loads {@code config/server_precheck-config.json}. The file format is unchanged from the 1.21.x versions.
- *
- * <ul>
- *   <li>The file is hot-reloaded: it is re-read automatically the next time a player connects after it was saved.</li>
- *   <li>A broken file never takes the server down or gets overwritten; the last good config stays active.</li>
- *   <li>Missing keys are added with their defaults, existing values are never touched.</li>
- * </ul>
- */
+//server config
+
 public final class SPCServerConfig {
 	private static final String FILE_NAME = "server_precheck-config.json";
 	private static final String README_NAME = "server_precheck-config-readme.md";
@@ -65,7 +58,6 @@ public final class SPCServerConfig {
 		}
 	}
 
-	/** @return the active settings, re-reading the file first if it changed on disk (one cheap stat call). */
 	public static Settings get() {
 		Path file = configFile();
 		long stamp = stamp(file);

@@ -12,7 +12,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking;
 
-/** Client half: answers the server's login query with the list of installed mod ids. */
+//client part uses localL to respond to server
+
 public final class ServerPreCheckClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {

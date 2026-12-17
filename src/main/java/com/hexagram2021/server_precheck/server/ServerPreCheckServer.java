@@ -19,11 +19,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerLoginPacketListenerImpl;
 
-/**
- * Server half. During the login phase the server sends one query to the client ("which mods do you have?") using
- * Fabric's login networking. The login only continues once the client answered, and a failed check disconnects the
- * player before they ever enter the world. No handshake or packet-codec mixins are needed.
- */
+//server part
+
 public final class ServerPreCheckServer implements DedicatedServerModInitializer {
 	private static boolean warnedAboutMissingProfile;
 
@@ -38,7 +35,6 @@ public final class ServerPreCheckServer implements DedicatedServerModInitializer
 		SPCLogger.LOGGER.info("{} v{} is protecting your server!", ServerPreCheck.MOD_NAME, ServerPreCheck.MOD_VERSION);
 	}
 
-	/** Runs on a Netty thread; everything used here is immutable or thread-safe. */
 	private static void onResponse(MinecraftServer server, ServerLoginPacketListenerImpl listener, boolean understood,
 			FriendlyByteBuf buf, ServerLoginNetworking.LoginSynchronizer synchronizer, PacketSender responseSender) {
 		Settings settings = SPCServerConfig.get();

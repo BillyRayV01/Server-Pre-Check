@@ -9,7 +9,6 @@ import java.util.UUID;
 
 import com.hexagram2021.server_precheck.common.ModMatcher;
 
-/** Immutable, pre-compiled validation rules. Safe to share between login threads. */
 public final class RuleSet {
 	private final boolean whitelistOnly;
 	private final List<String> necessaryEntries;
@@ -36,10 +35,6 @@ public final class RuleSet {
 		return this.exempt.contains(uuid);
 	}
 
-	/**
-	 * @param clientMods normalized (lower-case) mod ids reported by the client
-	 * @return everything that is wrong with the client's mod list; empty if the client may join
-	 */
 	public List<Mismatch> evaluate(Collection<String> clientMods) {
 		Set<String> present = new TreeSet<>(clientMods);
 		List<Mismatch> result = new ArrayList<>();

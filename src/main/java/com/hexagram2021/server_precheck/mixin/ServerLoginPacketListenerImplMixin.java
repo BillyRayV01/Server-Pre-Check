@@ -13,11 +13,8 @@ import com.mojang.authlib.GameProfile;
 
 import net.minecraft.server.network.ServerLoginPacketListenerImpl;
 
-/**
- * The only mixin left. It remembers the authenticated profile of a connecting player so that the login query
- * response handler can honour EXEMPT_PLAYERS. If this injection ever fails to apply, the mod keeps working and only
- * exemptions are disabled (players are then checked like everybody else).
- */
+//for admin
+
 @Mixin(ServerLoginPacketListenerImpl.class)
 public abstract class ServerLoginPacketListenerImplMixin implements LoginProfileAccess {
 	@Unique

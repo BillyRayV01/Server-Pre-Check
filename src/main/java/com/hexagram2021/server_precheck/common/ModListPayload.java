@@ -13,19 +13,10 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.network.FriendlyByteBuf;
 
-/**
- * Wire format of the login query / response, plus the (cached) list of locally installed mod ids.
- *
- * <pre>
- * server -> client query:    varint protocolVersion
- * client -> server response: varint protocolVersion, utf modVersion, varint count, count x utf modId
- * </pre>
- */
 public final class ModListPayload {
 	public static final int MAX_MODS = 4096;
 	public static final int MAX_ID_LENGTH = 128;
 	private static final int MAX_VERSION_LENGTH = 64;
-	/** Everything a legitimate Fabric mod id can contain. Anything else is rejected as malformed. */
 	private static final Pattern VALID_ID = Pattern.compile("[A-Za-z0-9._-]{1," + MAX_ID_LENGTH + "}");
 
 	private static volatile List<String> localMods;
@@ -36,7 +27,6 @@ public final class ModListPayload {
 	public record Response(int protocolVersion, String modVersion, List<String> mods) {
 	}
 
-	/** Mod ids of the local game, lower-case, de-duplicated and sorted. Computed once. */
 	public static List<String> localMods() {
 		List<String> cached = localMods;
 		if (cached == null) {
@@ -67,12 +57,6 @@ public final class ModListPayload {
 		return buf;
 	}
 
-	/**
-	 * Reads and strictly validates a client response. The client is untrusted, so the size is capped and every id
-	 * must look like a real mod id (this also keeps control characters out of the disconnect message).
-	 *
-	 * @throws RuntimeException if the payload is malformed
-	 */
 	public static Response readResponse(FriendlyByteBuf buf) {
 		int protocol = buf.readVarInt();
 		String modVersion = buf.readUtf(MAX_VERSION_LENGTH);

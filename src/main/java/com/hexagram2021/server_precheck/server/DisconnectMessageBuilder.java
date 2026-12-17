@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 public final class DisconnectMessageBuilder {
-	/** The disconnect screen is small; never dump hundreds of mod ids into it. */
+
 	private static final int MAX_LISTED = 12;
 
 	private DisconnectMessageBuilder() {

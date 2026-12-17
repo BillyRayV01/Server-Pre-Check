@@ -8,11 +8,6 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/**
- * Matches mod ids against a list of config entries. Entries are case-insensitive and may use the
- * wildcards {@code *} (any run of characters) and {@code ?} (one character), e.g. {@code fabric-*}.
- * Plain entries are matched through a hash set, so the common case is O(1) per mod.
- */
 public final class ModMatcher {
 	public static final ModMatcher EMPTY = new ModMatcher(Set.of(), List.of());
 
@@ -56,7 +51,6 @@ public final class ModMatcher {
 		return this.exact.isEmpty() && this.globs.isEmpty();
 	}
 
-	/** @param modId an already normalized (lower-case) mod id */
 	public boolean matches(String modId) {
 		if (this.exact.contains(modId)) {
 			return true;
@@ -69,7 +63,6 @@ public final class ModMatcher {
 		return false;
 	}
 
-	/** @return true if at least one of the given (normalized) ids matches. */
 	public boolean matchesAny(Collection<String> modIds) {
 		for (String modId : modIds) {
 			if (this.matches(modId)) {
