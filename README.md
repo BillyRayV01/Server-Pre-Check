@@ -8,6 +8,10 @@ Functionality of Server Pre-Check for to Minecraft 26.3. Required on the server 
 mod ids while logging in and the server compares them with the blacklist / whitelist and disconnects the player
 before they enter the world if they are using mods not allowed by server.
 
+## How to Run
+
+Please download the server_precheck.zip. Do not download from the green code button unless you want the code and want to do the build yourself. If you are just trying to use the mode get the zip from the list of files. It is near the bottom. I am waiting to get approved on modrinth so I will update this when they approve the mod.
+
 ## Building
 
 Requirements: JDK 25 and Gradle 9.8+ (Minecraft 26.x needs Java 25).
