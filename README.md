@@ -18,17 +18,21 @@ The mod jar is `build/libs/server_precheck-1.1.0+26.3.jar`.
 
 ## New Features
 
-- **Less mixins.** The old version appended the mod list to the handshake packet through four mixins
-  (handshake packet codec, connection, handshake listener, login listener). 
-- That is not as efficient and rely on Minecraft internals that change almost every release. 
-- The mod list is now requested during login through Fabric API's login
-  networking. Fabric API is therefore required.
-- **Last mixin** (login listener), used to read the player's UUID for `EXEMPT_PLAYERS`. 
-- For admins on server bypasses the restrictions of the mod.
-- **Hot reload.** Saving the config file applies it to the next login, no restart. 
-- A broken file is reported in the log and the last good settings stay active.
-- **Wildcards** in all mod id lists `"fabric-*"`, `"*xray*"`, `"hack-?"` (case-insensitive).
-- Mods listed in `CLIENT_MOD_NECESSARY` are implicitly allowed in whitelist mode.
-- Faster matching (hash sets instead of repeated list scans), validated and size-capped client input, and the
-  disconnect screen lists at most 12 mods ("... and N more").
-- Missing config keys are added automatically; existing values are never changed.
+- **Less mixins.**
+  - The old version appended the mod list to the handshake packet through four mixins
+    (handshake packet codec, connection, handshake listener, login listener). 
+  - That is not as efficient and rely on Minecraft internals that change almost every release. 
+  - The mod list is now requested during login through Fabric API's login
+    networking. Fabric API is therefore required.
+- **Last mixin**
+  - (login listener), used to read the player's UUID for `EXEMPT_PLAYERS`. 
+  - For admins on server bypasses the restrictions of the mod.
+- **Hot reload.** 
+  - Saving the config file applies it to the next login, no restart. 
+  - A broken file is reported in the log and the last good settings stay active.
+- **Wildcards** 
+  - In all mod id lists `"fabric-*"`, `"*xray*"`, `"hack-?"` (case-insensitive).
+  - Mods listed in `CLIENT_MOD_NECESSARY` are implicitly allowed in whitelist mode.
+  - Faster matching (hash sets instead of repeated list scans), validated and size-capped client input, and the
+    disconnect screen lists at most 12 mods ("... and N more").
+  - Missing config keys are added automatically; existing values are never changed.
